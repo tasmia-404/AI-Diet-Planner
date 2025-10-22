@@ -1,0 +1,47 @@
+{
+  "cardiac_conditions": {
+    "coronary_artery_disease": {
+      "name": "Coronary Artery Disease (CAD)",
+      "description": "Atherosclerosis and related coronary conditions.",
+      "restrictions": ["Low saturated fat", "Low sodium", "Avoid trans fats"],
+      "daily_meals": {
+        "day_1": {
+          "breakfast": ["Poha with vegetables", "Low-fat milk"],
+          "lunch": ["Brown rice", "Dal tadka", "Mixed vegetable sabzi", "Cucumber raita"],
+          "dinner": ["Chapati", "Grilled tandoori chicken", "Steamed broccoli"]
+        },
+        "day_2": {
+          "breakfast": ["Upma with peas", "Herbal tea"],
+          "lunch": ["Quinoa pulao", "Palak paneer (low-fat)", "Carrot salad"],
+          "dinner": ["Chapati", "Fish curry (light)", "Steamed beans"]
+        },
+        "day_3": {
+          "breakfast": ["Idli with sambar", "Coconut chutney"],
+          "lunch": ["Jeera rice", "Chole (chickpeas)", "Mixed vegetable salad"],
+          "dinner": ["Chapati", "Baingan bharta", "Curd"]
+        },
+        "day_4": {
+          "breakfast": ["Oats porridge with nuts", "Green tea"],
+          "lunch": ["Millet roti", "Moong dal", "Bhindi sabzi"],
+          "dinner": ["Chapati", "Grilled paneer tikka", "Steamed carrots"]
+        },
+        "day_5": {
+          "breakfast": ["Besan chilla with mint chutney", "Low-fat yogurt"],
+          "lunch": ["Brown rice", "Rajma (kidney beans)", "Cabbage sabzi"],
+          "dinner": ["Chapati", "Chicken curry (light)", "Steamed cauliflower"]
+        },
+        "day_6": {
+          "breakfast": ["Dalia (broken wheat) upma", "Herbal tea"],
+          "lunch": ["Quinoa salad with vegetables", "Dal fry"],
+          "dinner": ["Chapati", "Mixed vegetable curry", "Curd"]
+        },
+        "day_7": {
+          "breakfast": ["Vegetable paratha (minimal oil)", "Low-fat curd"],
+          "lunch": ["Jeera rice", "Toor dal", "Green beans sabzi"],
+          "dinner": ["Chapati", "Grilled fish", "Steamed spinach"]
+        }
+      },
+      "medicines": ["Aspirin", "Statins"]
+    }
+  }
+}

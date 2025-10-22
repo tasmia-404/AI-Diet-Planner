@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>7-Day Diet Plan</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #001f4d 0%, #002966 100%);
+            color: white;
+            padding: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        h1, h2, h3, h4 {
+            color: #fff;
+        }
+        .day-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+        .meal-header {
+            font-weight: bold;
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
+        ul {
+            list-style: disc;
+            margin-left: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>7-Day Diet Plan</h1>
+    <div id="dietContent">Loading diet plan...</div>
+
+    <script>
+        const API_BASE = 'http://localhost:4001/api';
+
+        function getQueryParam(param) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
+
+        async function fetchDietPlan(userId) {
+            try {
+                const response = await fetch(`${API_BASE}/user/${userId}/diet`);
+                if (!response.ok) {
+                    document.getElementById('dietContent').innerText = 'Failed to load diet plan: ' + (await response.json()).error;
+                    return;
+                }
+                const dietData = await response.json();
+                displayDietPlan(dietData);
+            } catch (error) {
+                document.getElementById('dietContent').innerText = 'Error loading diet plan.';
+            }
+        }
+
+        function displayDietPlan(dietData) {
+            let html = `
+                <h2>${dietData.condition}</h2>
+                <p>${dietData.description}</p>
+                <h3>Restrictions</h3>
+                <ul>${dietData.restrictions.map(r => `<li>${r}</li>`).join('')}</ul>
+                <h3>7-Day Meal Plan</h3>
+            `;
+
+            const meals = dietData.meals;
+            for (const day in meals) {
+                html += `<div class="day-card"><h4>Day ${day.split('_')[1]}</h4>`;
+                const dayMeals = meals[day];
+                for (const mealType in dayMeals) {
+                    html += `<div class="meal-header">${mealType.charAt(0).toUpperCase() + mealType.slice(1)}</div><ul>`;
+                    dayMeals[mealType].forEach(item => {
+                        html += `<li>${item}</li>`;
+                    });
+                    html += `</ul>`;
+                }
+                html += `</div>`;
+            }
+
+            if (dietData.medicines && dietData.medicines.length > 0) {
+                html += '<h3>Medications</h3><ul>';
+                dietData.medicines.forEach(med => {
+                    html += `<li>${med}</li>`;
+                });
+                html += '</ul>';
+            }
+
+            document.getElementById('dietContent').innerHTML = html;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const userId = getQueryParam('user_id');
+            if (userId) {
+                fetchDietPlan(userId);
+            } else {
+                document.getElementById('dietContent').innerText = 'No user ID provided.';
+            }
+        });
+    </script>
+</body>
+</html>

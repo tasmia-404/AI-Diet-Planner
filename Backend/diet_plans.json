@@ -1,0 +1,125 @@
+{
+  "cardiac_conditions": {
+    "bypass_surgery": {
+      "name": "Bypass Surgery",
+      "description": "Post-operative recovery after coronary artery bypass surgery.",
+      "restrictions": ["Low saturated fat", "No red meat", "Low sodium"],
+      "daily_meals": {
+        "breakfast": ["Oatmeal with skim milk and blueberries"],
+        "lunch": ["Grilled salmon quinoa and steamed green beans"],
+        "dinner": ["Lentil soup with whole grain bread and mixed salad"]
+      },
+      "medicines": ["Aspirin", "Statins", "Ecospirin", "Lipitor"]
+    },
+    "hypertension": {
+      "name": "Hypertension",
+      "description": "High blood pressure management.",
+      "restrictions": ["Low sodium", "Avoid caffeine", "Low sugar"],
+      "daily_meals": {
+        "breakfast": ["Low-sodium porridge with banana"],
+        "lunch": ["Boiled chicken breast brown rice and steamed spinach"],
+        "dinner": ["Vegetable stir-fry with tofu and whole grain noodles"]
+      },
+      "medicines": ["Amlodipine", "Losartan"]
+    },
+    "heart_failure": {
+      "name": "Heart Failure",
+      "description": "Fluid-restricted, low-sodium diet to reduce strain on the heart.",
+      "restrictions": ["High sodium foods", "Excessive fluids", "Processed meats", "Canned foods"],
+      "daily_meals": {
+        "breakfast": ["Whole grain cereal with low-fat milk"],
+        "lunch": ["Grilled turkey sandwich with lettuce and tomato"],
+        "dinner": ["Steamed fish with vegetables and quinoa"]
+      },
+      "medicines": ["Furosemide", "Digoxin"]
+    },
+    "arrhythmia": {
+      "name": "Arrhythmia",
+      "description": "Balanced diet to support heart rhythm stability and overall cardiac health.",
+      "restrictions": ["Excessive caffeine", "Alcohol", "High sodium foods", "Stimulants"],
+      "daily_meals": {
+        "breakfast": ["Smoothie with spinach, banana, and almond milk"],
+        "lunch": ["Quinoa salad with mixed greens and chickpeas"],
+        "dinner": ["Baked chicken with sweet potatoes and green beans"]
+      },
+      "medicines": ["Beta blockers", "Calcium channel blockers"]
+    },
+    "atrial_fibrillation": {
+      "name": "Atrial Fibrillation",
+      "description": "Anti-inflammatory diet to support heart rhythm and reduce stroke risk.",
+      "restrictions": ["Excessive caffeine", "Alcohol", "High sodium foods", "Processed foods"],
+      "daily_meals": {
+        "breakfast": ["Oatmeal with flaxseeds and berries"],
+        "lunch": ["Lentil soup with whole grain bread"],
+        "dinner": ["Grilled salmon with asparagus and brown rice"]
+      },
+      "medicines": ["Warfarin", "Amiodarone"]
+    },
+    "angina": {
+      "name": "Angina",
+      "description": "Heart-healthy diet to improve blood flow and reduce chest pain episodes.",
+      "restrictions": ["Saturated fats", "High sodium foods", "Processed foods", "Excessive caffeine"],
+      "daily_meals": {
+        "breakfast": ["Whole wheat toast with avocado"],
+        "lunch": ["Chicken salad with olive oil dressing"],
+        "dinner": ["Steamed vegetables with grilled lean beef"]
+      },
+      "medicines": ["Nitroglycerin", "Aspirin"]
+    },
+    "cardiomyopathy": {
+      "name": "Cardiomyopathy",
+      "description": "Nutrient-rich diet to support heart muscle function and overall cardiac health.",
+      "restrictions": ["High sodium foods", "Alcohol", "Processed foods", "Trans fats"],
+      "daily_meals": {
+        "breakfast": ["Greek yogurt with honey and walnuts"],
+        "lunch": ["Turkey wrap with lettuce and tomato"],
+        "dinner": ["Baked cod with steamed broccoli and brown rice"]
+      },
+      "medicines": ["ACE inhibitors", "Diuretics"]
+    },
+    "valve_disease": {
+      "name": "Heart Valve Disease",
+      "description": "Balanced diet to support heart valve function and prevent complications.",
+      "restrictions": ["High sodium foods", "Processed foods", "Excessive fluids", "Trans fats"],
+      "daily_meals": {
+        "breakfast": ["Scrambled eggs with spinach"],
+        "lunch": ["Grilled chicken Caesar salad"],
+        "dinner": ["Roasted vegetables with quinoa"]
+      },
+      "medicines": ["Anticoagulants", "Beta blockers"]
+    },
+    "congenital_heart_disease": {
+      "name": "Congenital Heart Disease",
+      "description": "Specialized diet to support heart function and growth in congenital conditions.",
+      "restrictions": ["High sodium foods", "Processed foods", "Excessive sugars", "Trans fats"],
+      "daily_meals": {
+        "breakfast": ["Fruit smoothie with protein powder"],
+        "lunch": ["Chicken and vegetable stir-fry"],
+        "dinner": ["Baked sweet potato with green beans"]
+      },
+      "medicines": ["Diuretics", "Digoxin"]
+    },
+    "general_cardiac_care": {
+      "name": "General Cardiac Care",
+      "description": "Preventive heart-healthy diet to maintain cardiovascular wellness.",
+      "restrictions": ["High sodium foods", "Trans fats", "Excessive sugar", "Processed foods"],
+      "daily_meals": {
+        "breakfast": ["Whole grain cereal with fresh fruit"],
+        "lunch": ["Grilled vegetable sandwich"],
+        "dinner": ["Baked chicken breast with steamed vegetables"]
+      },
+      "medicines": []
+    },
+    "cardiac_surgeries": {
+      "name": "Cardiac Surgeries",
+      "description": "Diet plans for various cardiac surgeries.",
+      "restrictions": ["Low saturated fat", "Low sodium", "Avoid red meat"],
+      "daily_meals": {
+        "breakfast": ["Oatmeal with skim milk and berries"],
+        "lunch": ["Grilled chicken with quinoa and steamed vegetables"],
+        "dinner": ["Vegetable soup with whole grain bread"]
+      },
+      "medicines": ["Pain relievers", "Antibiotics"]
+    }
+  }
+}

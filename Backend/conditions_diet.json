@@ -1,0 +1,170 @@
+{
+  "cardiac_conditions": {
+    "bypass_surgery": {
+      "name": "Bypass Surgery",
+      "description": "Post-operative recovery after coronary artery bypass surgery.",
+      "restrictions": ["Low saturated fat", "No red meat", "Low sodium"],
+      "daily_meals": {
+        "breakfast": "Oatmeal with skim milk and blueberries",
+        "lunch": "Grilled salmon, quinoa, and steamed green beans",
+        "dinner": "Lentil soup with whole grain bread and mixed salad"
+      },
+      "medicines": ["Aspirin", "Statins", "Ecospirin", "Lipitor"]
+    },
+    "hypertension": {
+      "name": "Hypertension",
+      "description": "High blood pressure management.",
+      "restrictions": ["Low sodium", "Avoid caffeine", "Low sugar"],
+      "daily_meals": {
+        "breakfast": "Low-sodium porridge with banana",
+        "lunch": "Boiled chicken breast, brown rice, and steamed spinach",
+        "dinner": "Vegetable stir-fry with tofu and whole grain noodles"
+      },
+      "medicines": ["Amlodipine", "Losartan", "Norvasc", "Cozaar"]
+    },
+    "angioplasty": {
+      "name": "Angioplasty",
+      "description": "Recovery after stent placement to open narrowed arteries.",
+      "restrictions": ["Low fat", "Avoid fried foods", "Reduce cholesterol"],
+      "daily_meals": {
+        "breakfast": "Whole grain toast with avocado and boiled egg",
+        "lunch": "Grilled tofu salad with olive oil dressing",
+        "dinner": "Baked cod, steamed carrots, and barley"
+      },
+      "medicines": ["Clopidogrel", "Aspirin", "Plavix"]
+    },
+    "pacemaker_implant": {
+      "name": "Pacemaker Implant",
+      "description": "Recovery after pacemaker insertion.",
+      "restrictions": ["Low cholesterol", "Reduce caffeine"],
+      "daily_meals": {
+        "breakfast": "Greek yogurt with flaxseeds and fruits",
+        "lunch": "Grilled turkey sandwich with side salad",
+        "dinner": "Vegetable stew with lentils and brown rice"
+      },
+      "medicines": ["Beta-blockers", "Metoprolol", "Atenolol"]
+    },
+    "valve_replacement": {
+      "name": "Valve Replacement",
+      "description": "Post-operative care following valve replacement.",
+      "restrictions": ["Limit sodium", "Heart-healthy fats"],
+      "daily_meals": {
+        "breakfast": "Smoothie with spinach, banana, and almond milk",
+        "lunch": "Quinoa salad with chickpeas and bell peppers",
+        "dinner": "Steamed tilapia with sweet potatoes and peas"
+      },
+      "medicines": ["Warfarin", "Diuretics", "Lasix"]
+    },
+    "heart_transplant": {
+      "name": "Heart Transplant",
+      "description": "Post-surgery care for heart transplant patients.",
+      "restrictions": ["Low bacteria diet", "No raw meat", "Low fat"],
+      "daily_meals": {
+        "breakfast": "Pasteurized eggs with whole grain bread",
+        "lunch": "Grilled chicken breast with mashed peas",
+        "dinner": "Cooked vegetable casserole with rice"
+      },
+      "medicines": ["Immunosuppressants", "Prednisone"]
+    },
+    "arrhythmia": {
+      "name": "Arrhythmia",
+      "description": "Irregular heart rhythm management.",
+      "restrictions": ["Avoid stimulants", "Low caffeine"],
+      "daily_meals": {
+        "breakfast": "Steel-cut oats with chia and blueberries",
+        "lunch": "Grilled fish with couscous and asparagus",
+        "dinner": "Vegetable curry with lentils and whole grain roti"
+      },
+      "medicines": ["Amiodarone", "Beta-blockers", "Cordarone"]
+    },
+    "heart_failure": {
+      "name": "Heart Failure",
+      "description": "Management of chronic heart failure symptoms.",
+      "restrictions": ["Low sodium", "Low fluid", "Low fat"],
+      "daily_meals": {
+        "breakfast": "Low-sodium cornflakes with almond milk",
+        "lunch": "Steamed chicken with zucchini and millet",
+        "dinner": "Split pea soup and multigrain bread"
+      },
+      "medicines": ["ACE inhibitors", "Diuretics", "Lisinopril", "Lasix"]
+    },
+    "congenital_heart_surgery": {
+      "name": "Congenital Heart Surgery",
+      "description": "Recovery from surgery correcting congenital defects.",
+      "restrictions": ["Balanced nutrients", "Low sodium"],
+      "daily_meals": {
+        "breakfast": "Scrambled egg whites with toast",
+        "lunch": "Baked fish with quinoa and broccoli",
+        "dinner": "Vegetable pasta with tomato sauce"
+      },
+      "medicines": ["Antibiotics", "Diuretics", "Amoxicillin"]
+    },
+    "cardiac_ablation": {
+      "name": "Cardiac Ablation",
+      "description": "Post-procedure care for arrhythmia treatment.",
+      "restrictions": ["Avoid spicy food", "Low caffeine"],
+      "daily_meals": {
+        "breakfast": "Banana smoothie with oats",
+        "lunch": "Tofu with steamed bok choy and brown rice",
+        "dinner": "Roasted vegetables and lentil patties"
+      },
+      "medicines": ["Antiarrhythmic drugs", "Flecainide"]
+    },
+    "mitral_valve_repair": {
+      "name": "Mitral Valve Repair",
+      "description": "Diet for post-mitral valve repair recovery.",
+      "restrictions": ["Low saturated fats", "No processed foods"],
+      "daily_meals": {
+        "breakfast": "Poached egg with sautéed spinach",
+        "lunch": "Lentil salad with olive oil dressing",
+        "dinner": "Roasted chicken with green beans and wild rice"
+      },
+      "medicines": ["Anticoagulants", "Warfarin"]
+    },
+    "aortic_aneurysm_repair": {
+      "name": "Aortic Aneurysm Repair",
+      "description": "Recovery diet after aortic aneurysm surgery.",
+      "restrictions": ["Low cholesterol", "Heart-healthy oils"],
+      "daily_meals": {
+        "breakfast": "Whole grain porridge with apple slices",
+        "lunch": "Steamed tofu with soba noodles",
+        "dinner": "Minestrone soup with garlic bread"
+      },
+      "medicines": ["Blood pressure medications", "Lisinopril"]
+    },
+    "tavr": {
+      "name": "TAVR (Transcatheter Aortic Valve Replacement)",
+      "description": "Non-invasive valve replacement recovery.",
+      "restrictions": ["Low sodium", "Low fat", "No alcohol"],
+      "daily_meals": {
+        "breakfast": "Fruit salad with low-fat yogurt",
+        "lunch": "Whole wheat pita with hummus and veggies",
+        "dinner": "Grilled fish tacos with slaw"
+      },
+      "medicines": ["Antiplatelets", "Clopidogrel"]
+    },
+    "ventricular_assist_device": {
+      "name": "Ventricular Assist Device (VAD)",
+      "description": "Mechanical pump assistance recovery diet.",
+      "restrictions": ["High protein", "Low sodium"],
+      "daily_meals": {
+        "breakfast": "Cottage cheese with fresh fruits",
+        "lunch": "Grilled chicken breast with steamed veggies",
+        "dinner": "Quinoa pilaf with legumes"
+      },
+      "medicines": ["Blood thinners", "Warfarin"]
+    },
+    "endocarditis_surgery": {
+      "name": "Endocarditis Surgery",
+      "description": "Diet for patients recovering from infection surgery.",
+      "restrictions": ["Immune-boosting", "Low fat", "Fully cooked meals"],
+      "daily_meals": {
+        "breakfast": "Boiled eggs with orange juice",
+        "lunch": "Pumpkin soup with multigrain toast",
+        "dinner": "Steamed rice, cooked lentils, and sautéed spinach"
+      },
+      "medicines": ["Antibiotics", "Amoxicillin"]
+    }
+  }
+}
+</create_file>

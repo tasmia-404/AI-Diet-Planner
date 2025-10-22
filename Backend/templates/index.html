@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Cardiac Diet Planner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #001f4d 0%, #002966 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .card h2 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: white;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            color: white;
+            transition: border-color 0.3s ease;
+        }
+
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        select option {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, #f093fb, #f5576c);
+        }
+
+        .btn-danger {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+        }
+
+        .diet-plan {
+            display: none;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+
+        .diet-plan h2 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            padding-bottom: 10px;
+        }
+
+        .diet-plan h3 {
+            color: white;
+            margin-bottom: 15px;
+            margin-top: 25px;
+        }
+
+        .meal-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .meal-card h3, .meal-card h4 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .meal-card p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 10px;
+        }
+
+        .meal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .meal-time {
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .meal-items {
+            list-style: none;
+            margin-bottom: 15px;
+        }
+
+        .meal-items li {
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .meal-items li:last-child {
+            border-bottom: none;
+        }
+
+        .meal-nutrition {
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .nutrition-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            padding: 5px 10px;
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .alarm-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .alarm-info {
+            flex: 1;
+            color: white;
+        }
+
+        .alarm-type {
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .alarm-time {
+            background: #667eea;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4caf50;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.error {
+            background: #f44336;
+        }
+
+        .medicine-card {
+            background: rgba(255, 243, 205, 0.2);
+            backdrop-filter: blur(5px);
+            border-left: 4px solid #ffc107;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255, 193, 7, 0.3);
+        }
+
+        .medicine-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .medicine-name {
+            font-weight: 600;
+            color: #ffc107;
+        }
+
+        .medicine-card p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 5px;
+        }
+
+        .medicine-dosage {
+            background: #ffc107;
+            color: #212529;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .alarm-bell {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #ff6b6b;
+            color: white;
+            padding: 15px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+            z-index: 1000;
+            animation: ring 2s infinite;
+        }
+
+        @keyframes ring {
+            0%, 50%, 100% { transform: rotate(0deg); }
+            10%, 30% { transform: rotate(-10deg); }
+            20%, 40% { transform: rotate(10deg); }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .meal-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .meal-nutrition {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💓 Smart Cardiac Diet Planner</h1>
+            <p>Personalized nutrition and medication reminders for cardiac patients</p>
+        </div>
+
+        <div class="main-content">
+            <div class="card">
+                <h2>👤 Patient Information</h2>
+                <form id="userForm">
+                    <div class="form-group">
+                        <label for="userId">User ID:</label>
+                        <input type="text" id="userId" name="userId" required placeholder="Enter unique user ID">
+                    </div>
+                    <div class="form-group">
+                        <label for="userName">Patient Name:</label>
+                        <input type="text" id="userName" name="userName" required placeholder="Enter patient's full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="condition">Cardiac Condition:</label>
+                        <select id="condition" name="condition" required>
+                            <option value="">Select cardiac condition...</option>
+                            <option value="bypass_surgery">Bypass Surgery</option>
+                            <option value="hypertension">Hypertension</option>
+                            <option value="heart_failure">Heart Failure</option>
+                            <option value="arrhythmia">Arrhythmia</option>
+                            <option value="atrial_fibrillation">Atrial Fibrillation</option>
+                            <option value="angina">Angina</option>
+                            <option value="cardiomyopathy">Cardiomyopathy</option>
+                            <option value="valve_disease">Heart Valve Disease</option>
+                            <option value="congenital_heart_disease">Congenital Heart Disease</option>
+                            <option value="general_cardiac_care">General Cardiac Care</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn">Get Diet Plan</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>⏰ Alarm Management</h2>
+                <form id="alarmForm">
+                    <div class="form-group">
+                        <label for="alarmUserId">User ID:</label>
+                        <input type="text" id="alarmUserId" name="alarmUserId" required placeholder="Enter your user ID">
+                    </div>
+                    <div class="form-group">
+                        <label for="alarmType">Alarm Type:</label>
+                        <select id="alarmType" name="alarmType" required>
+                            <option value="">Select type...</option>
+                            <option value="meal">Meal Reminder</option>
+                            <option value="medicine">Medicine Reminder</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="alarmItemGroup">
+                        <label for="alarmItem">Item Name:</label>
+                        <input type="text" id="alarmItem" name="alarmItem" required placeholder="e.g., Breakfast, Aspirin">
+                    </div>
+                    <div class="form-group" id="alarmTimeGroup">
+                        <label for="alarmTime">Time:</label>
+                        <input type="time" id="alarmTime" name="alarmTime" required>
+                    </div>
+                <div class="form-group">
+                    <!-- Removed Upload Prescription Image input and button -->
+                </div>
+                    <div class="form-group">
+                        <!-- Removed Capture Prescription Image section -->
+                    </div>
+                    <button type="submit" class="btn">Set Alarm</button>
+                    <button type="button" class="btn btn-secondary" onclick="loadUserAlarms()">View My Alarms</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="dietPlan" class="diet-plan">
+            <h2>🍽️ Your Personalized Diet Plan</h2>
+            <div id="dietContent"></div>
+        </div>
+
+        <div id="userAlarms" class="card hidden">
+            <h2>⏰ My Alarms</h2>
+            <div id="alarmsContent"></div>
+        </div>
+
+        <div id="alarmMealsTablets" class="card hidden">
+            <h2>🗓️ Meals and Tablets for Alarm</h2>
+            <div id="alarmMealsTabletsContent"></div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification">
+        <span id="notificationText"></span>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:4000/api';
+        let currentUser = null;
+        let capturedImageBase64 = null;
+
+        // Load on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            checkNotifications();
+            setInterval(checkNotifications, 60000); // Check every minute
+            startCamera();
+        });
+
+        // Start camera for video element
+        function startCamera() {
+            const video = document.getElementById('video');
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } })
+                    .then(function (stream) {
+                        video.srcObject = stream;
+                        video.play();
+                    })
+                    .catch(function (err) {
+                        console.error("Error accessing camera: ", err);
+                    });
+            } else {
+                console.warn("getUserMedia not supported by this browser.");
+            }
+        }
+
+
+        // Handle user form submission
+        document.getElementById('userForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const userData = {
+                user_id: formData.get('userId'),
+                name: formData.get('userName'),
+                condition_id: formData.get('condition')
+            };
+
+            // Redirect to diet plan page with user_id as query param
+            window.location.href = `diet_plan?user_id=${encodeURIComponent(userData.user_id)}`;
+        });
+
+        // Handle alarm setting
+        document.getElementById('alarmForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const alarmData = {
+                user_id: formData.get('alarmUserId'),
+                type: formData.get('alarmType'),
+                item_name: formData.get('alarmItem'),
+                time: formData.get('alarmTime'),
+                image: capturedImageBase64 // include captured image base64 if any
+            };
+
+            try {
+                // Call backend API to set alarm
+                const response = await fetch(`${API_BASE}/alarms`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(alarmData)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    showNotification('Alarm set successfully!');
+                    e.target.reset();
+                    capturedImageBase64 = null;
+
+                    // Refresh alarm list after setting alarm
+                    loadUserAlarms();
+
+                    // Fetch and display meals and tablets for user
+                    fetchAndDisplayMealsTablets(alarmData.user_id);
+                } else if (result && result.error) {
+                    showNotification(result.error, 'error');
+                } else {
+                    showNotification('Failed to set alarm', 'error');
+                }
+            } catch (error) {
+                showNotification('Error setting alarm', 'error');
+            }
+        });
+
+        // Handle prescription image upload and extraction
+        document.getElementById('uploadImageBtn').addEventListener('click', async function() {
+            const fileInput = document.getElementById('prescriptionImage');
+            if (fileInput.files.length === 0) {
+                showNotification('Please select an image to upload.', 'error');
+                return;
+            }
+            const file = fileInput.files[0];
+            const reader = new FileReader();
+            reader.onload = async function(event) {
+                const base64Image = event.target.result;
+                try {
+                    const response = await fetch(`${API_BASE}/alarms`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            user_id: document.getElementById('alarmUserId').value || 'default_user',
+                            type: 'medicine',
+                            item_name: '',
+                            time: new Date().toISOString().slice(11,16), // current time HH:mm
+                            image: base64Image
+                        })
+                    });
+                    const result = await response.json();
+                    if (response.ok && result.extracted_meds && result.extracted_meds.length > 0) {
+                        document.getElementById('alarmItem').value = result.extracted_meds.join(', ');
+                        showNotification('Medicine names extracted. Please confirm and set alarm.');
+                    } else {
+                        showNotification('No medicines extracted from image.', 'error');
+                    }
+                } catch (error) {
+                    showNotification('Error extracting medicines from image.', 'error');
+                }
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // Generate sample diet plan based on condition
+        function generateSampleDietPlan(userData) {
+            const conditionMapping = {
+                'hypertension': {
+                    condition: "Hypertension (High Blood Pressure)",
+                    description: "Low-sodium diet plan designed to help manage blood pressure and support cardiovascular health.",
+                    restrictions: ["High sodium foods", "Processed foods", "Excessive caffeine", "Alcohol"],
+                    sodiumLimit: 150
+                },
+                'coronary_artery_disease': {
+                    condition: "Coronary Artery Disease",
+                    description: "Heart-healthy diet focusing on reducing cholesterol and supporting arterial health.",
+                    restrictions: ["Saturated fats", "Trans fats", "High cholesterol foods", "Refined sugars"],
+                    sodiumLimit: 200
+                },
+                'heart_failure': {
+                    condition: "Heart Failure",
+                    description: "Fluid-restricted, low-sodium diet to reduce strain on the heart.",
+                    restrictions: ["High sodium foods", "Excessive fluids", "Processed meats", "Canned foods"],
+                    sodiumLimit: 120
+                },
+                'arrhythmia': {
+                    condition: "Arrhythmia",
+                    description: "Balanced diet to support heart rhythm stability and overall cardiac health.",
+                    restrictions: ["Excessive caffeine", "Alcohol", "High sodium foods", "Stimulants"],
+                    sodiumLimit: 180
+                },
+                'atrial_fibrillation': {
+                    condition: "Atrial Fibrillation",
+                    description: "Anti-inflammatory diet to support heart rhythm and reduce stroke risk.",
+                    restrictions: ["Excessive caffeine", "Alcohol", "High sodium foods", "Processed foods"],
+                    sodiumLimit: 170
+                },
+                'myocardial_infarction': {
+                    condition: "Post-Myocardial Infarction Care",
+                    description: "Recovery-focused diet to support heart healing and prevent future events.",
+                    restrictions: ["Saturated fats", "Trans fats", "High sodium foods", "Refined sugars"],
+                    sodiumLimit: 160
+                },
+                'angina': {
+                    condition: "Angina",
+                    description: "Heart-healthy diet to improve blood flow and reduce chest pain episodes.",
+                    restrictions: ["Saturated fats", "High sodium foods", "Processed foods", "Excessive caffeine"],
+                    sodiumLimit: 190
+                },
+                'cardiomyopathy': {
+                    condition: "Cardiomyopathy",
+                    description: "Nutrient-rich diet to support heart muscle function and overall cardiac health.",
+                    restrictions: ["High sodium foods", "Alcohol", "Processed foods", "Trans fats"],
+                    sodiumLimit: 140
+                },
+                'valve_disease': {
+                    condition: "Heart Valve Disease",
+                    description: "Balanced diet to support heart valve function and prevent complications.",
+                    restrictions: ["High sodium foods", "Processed foods", "Excessive fluids", "Trans fats"],
+                    sodiumLimit: 180
+                },
+                'congenital_heart_disease': {
+                    condition: "Congenital Heart Disease",
+                    description: "Specialized diet to support heart function and growth in congenital conditions.",
+                    restrictions: ["High sodium foods", "Processed foods", "Excessive sugars", "Trans fats"],
+                    sodiumLimit: 200
+                },
+                'general_cardiac_care': {
+                    condition: "General Cardiac Care",
+                    description: "Preventive heart-healthy diet to maintain cardiovascular wellness.",
+                    restrictions: ["High sodium foods", "Trans fats", "Excessive sugar", "Processed foods"],
+                    sodiumLimit: 200
+                }
+            };
+
+            const selectedCondition = conditionMapping[userData.condition] || conditionMapping['general_cardiac_care'];
+            const sodiumPerMeal = Math.floor(selectedCondition.sodiumLimit / 3);
+
+            const sampleDiet = {
+                user_name: userData.name,
+                condition: selectedCondition.condition,
+                description: selectedCondition.description,
+                restrictions: selectedCondition.restrictions,
+                meals: {
+                    breakfast: {
+                        time: "07:00",
+                        items: [
+                            "Oatmeal with fresh berries",
+                            "Low-fat milk",
+                            "Whole grain toast",
+                            "Green tea"
+                        ],
+                        calories: 350,
+                        sodium_mg: sodiumPerMeal
+                    },
+                    lunch: {
+                        time: "12:30",
+                        items: [
+                            "Grilled chicken salad",
+                            "Mixed vegetables",
+                            "Brown rice",
+                            "Fresh fruit"
+                        ],
+                        calories: 450,
+                        sodium_mg: sodiumPerMeal + 20
+                    },
+                    dinner: {
+                        time: "18:00",
+                        items: [
+                            "Baked salmon",
+                            "Steamed broccoli",
+                            "Sweet potato",
+                            "Herbal tea"
+                        ],
+                        calories: 400,
+                        sodium_mg: sodiumPerMeal + 10
+                    }
+                },
+                medicines: [
+                    {
+                        name: "Aspirin",
+                        dosage: "81mg",
+                        frequency: "Once daily",
+                        time: "08:00",
+                        with_food: true
+                    },
+                    {
+                        name: "Metoprolol",
+                        dosage: "50mg",
+                        frequency: "Twice daily",
+                        times: ["08:00", "20:00"],
+                        with_food: false
+                    }
+                ]
+            };
+            
+            displayDietPlan(sampleDiet);
+        }
+
+        // Display diet plan
+        function displayDietPlan(dietData) {
+            const dietPlan = document.getElementById('dietPlan');
+            const dietContent = document.getElementById('dietContent');
+            
+            let html = `
+                <div class="meal-card">
+                    <h3>Patient: ${dietData.user_name || currentUser?.name}</h3>
+                    <h4>${dietData.condition}</h4>
+                    <p>${dietData.description}</p>
+                    <div class="meal-nutrition">
+                        <span class="nutrition-item">Restrictions: ${dietData.restrictions.join(', ')}</span>
+                    </div>
+                </div>
+            `;
+
+            // Display meals
+            html += '<h3>🍽️ Daily Meals</h3>';
+            Object.entries(dietData.meals).forEach(([mealType, meal]) => {
+                html += `
+                    <div class="meal-card">
+                        <div class="meal-header">
+                            <h4>${mealType.replace('_', ' ').toUpperCase()}</h4>
+                            <span class="meal-time">${meal.time}</span>
+                        </div>
+                        <ul class="meal-items">
+                            ${meal.items.map(item => `<li>${item}</li>`).join('')}
+                        </ul>
+                        <div class="meal-nutrition">
+                            <span class="nutrition-item">Calories: ${meal.calories}</span>
+                            <span class="nutrition-item">Sodium: ${meal.sodium_mg}mg</span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Display medicines
+            if (dietData.medicines && dietData.medicines.length > 0) {
+                html += '<h3>💊 Medications</h3>';
+                dietData.medicines.forEach(medicine => {
+                    html += `
+                        <div class="medicine-card">
+                            <div class="medicine-header">
+                                <span class="medicine-name">${medicine.name}</span>
+                                <span class="medicine-dosage">${medicine.dosage}</span>
+                            </div>
+                            <p>Frequency: ${medicine.frequency}</p>
+                            <p>Time: ${medicine.time || medicine.times?.join(', ') || 'As prescribed'}</p>
+                            <p>With food: ${medicine.with_food ? 'Yes' : 'No'}</p>
+                        </div>
+                    `;
+                });
+            }
+
+            dietContent.innerHTML = html;
+            dietPlan.style.display = 'block';
+        }
+
+        // Load user alarms
+        async function loadUserAlarms() {
+            const userId = document.getElementById('alarmUserId').value;
+            if (!userId) {
+                showNotification('Please enter User ID', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/alarms/${userId}`);
+                const data = await response.json();
+
+                if (response.ok) {
+                    displayUserAlarms(data.alarms);
+                } else {
+                    showNotification(data.error || 'Failed to load alarms', 'error');
+                }
+            } catch (error) {
+                showNotification('Error loading alarms', 'error');
+            }
+        }
+
+        // Display user alarms
+        function displayUserAlarms(alarms) {
+            const userAlarms = document.getElementById('userAlarms');
+            const alarmsContent = document.getElementById('alarmsContent');
+            
+            if (alarms.length === 0) {
+                alarmsContent.innerHTML = '<p style="color: white;">No alarms set yet.</p>';
+            } else {
+                let html = '';
+                alarms.forEach(alarm => {
+                    html += `
+                        <div class="alarm-item">
+                            <div class="alarm-info">
+                                <div class="alarm-type">${alarm.type.toUpperCase()}</div>
+                                <div>${alarm.item_name}</div>
+                            </div>
+                            <div>
+                                <span class="alarm-time">${alarm.time}</span>
+                                <button class="btn btn-danger" onclick="deleteAlarm('${alarm._id}')">Delete</button>
+                            </div>
+                        </div>
+                    `;
+                });
+                alarmsContent.innerHTML = html;
+            }
+            
+            userAlarms.classList.remove('hidden');
+        }
+
+        // Delete alarm
+        async function deleteAlarm(alarmId) {
+            try {
+                const response = await fetch(`${API_BASE}/alarms/${alarmId}`, {
+                    method: 'DELETE'
+                });
+                const result = await response.json();
+                if (response.ok) {
+                    showNotification('Alarm deleted successfully!');
+                    loadUserAlarms();
+                } else {
+                    showNotification(result.error || 'Failed to delete alarm', 'error');
+                }
+            } catch (error) {
+                showNotification('Error deleting alarm', 'error');
+            }
+        }
+
+        // Check for notifications
+        function checkNotifications() {
+            // This can be enhanced to fetch notifications from backend if implemented
+        }
+
+        // Show notification
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            
+            notificationText.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
